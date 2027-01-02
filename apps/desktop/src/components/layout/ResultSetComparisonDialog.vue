@@ -23,7 +23,8 @@ const previewHeight = 264;
 
 <template>
   <Dialog v-model:open="open">
-    <DialogContent class="flex h-[min(45rem,calc(var(--dbx-viewport-height)-2rem))] max-w-6xl flex-col gap-3">
+    <!-- Cap rather than fix the height: the scroller sizes itself from its fixed-height panes, so fewer results leave no empty area below. -->
+    <DialogContent class="flex max-h-[min(45rem,calc(var(--dbx-viewport-height)-2rem))] max-w-6xl flex-col gap-3">
       <DialogHeader class="shrink-0">
         <DialogTitle>{{ t("tabs.compareResultsTitle") }}</DialogTitle>
         <p class="text-xs text-muted-foreground">{{ t("tabs.compareResultsLoadedOnly") }}</p>
